@@ -1,0 +1,25 @@
+{% extends 'myvoteapp/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>Election Results</h1>
+    <p>Vote totals for each candidate.</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Candidate</th>
+                <th>Votes</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for result in results_data %}
+                <tr>
+                    <td>{{ result.name }}</td>
+                    <td>{{ result.votes }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p><a class="button secondary" href="{% url 'home' %}">Back to Home</a></p>
+</div>
+{% endblock %}

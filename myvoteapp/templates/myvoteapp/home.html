@@ -1,0 +1,29 @@
+{% extends 'myvoteapp/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>Home</h1>
+    <p>Click a candidate to open the voting page. Once you vote, you cannot vote again.</p>
+    {% if user_vote %}
+        <div class="message success">
+            You have already voted for <strong>{{ user_vote.candidate.name }}</strong>.
+        </div>
+    {% endif %}
+    <div class="card">
+        <h2>Candidates</h2>
+        <table>
+            <thead>
+                <tr><th>Name</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+                {% for candidate in candidates %}
+                    <tr>
+                        <td>{{ candidate.name }}</td>
+                        <td><a class="button" href="{% url 'vote_candidate' candidate.id %}">Vote for {{ candidate.name }}</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

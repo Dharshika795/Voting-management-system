@@ -1,0 +1,26 @@
+{% extends 'myvoteapp/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>Login to Vote</h1>
+    <p>If you already registered, please login. Otherwise <a href="{% url 'register' %}">register here</a>.</p>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="message error">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div class="form-group">
+            {{ form.username.label_tag }}
+            {{ form.username }}
+            {{ form.username.errors }}
+        </div>
+        <div class="form-group">
+            {{ form.password.label_tag }}
+            {{ form.password }}
+            {{ form.password.errors }}
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="button">Login</button>
+    </form>
+</div>
+{% endblock %}

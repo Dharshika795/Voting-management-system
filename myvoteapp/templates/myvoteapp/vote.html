@@ -1,0 +1,17 @@
+{% extends 'myvoteapp/base.html' %}
+
+{% block content %}
+<div class="card">
+    <h1>Vote for {{ candidate.name }}</h1>
+    <p>Enter your unique voter ID to confirm your vote.</p>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="voter_unique_id">Voter Unique ID</label>
+            <input type="text" name="voter_unique_id" id="voter_unique_id" placeholder="Your voter unique ID" required>
+        </div>
+        <button type="submit" class="button">Submit Vote</button>
+        <a href="{% url 'home' %}" class="button secondary">Back to Home</a>
+    </form>
+</div>
+{% endblock %}
